@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可以跟我和好吗？</title>
+    <style>
+        body {
+            /* background-color: #f1d5da; 浅粉色 */
+            background-color:#bde2fe;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 90%; /* 适应手机屏幕宽度 */
+            max-width: 500px; /* 最大宽度限制 */
+        }
+
+        #mainImage {
+            width: 100%; /* 图片宽度自适应容器 */
+            max-width: 200px; /* 最大宽度限制 */
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 5vw; /* 字体大小根据视口宽度变化 */
+            color: #68495b;
+            margin: 20px 0; /* 增加上下间距 */
+        }
+
+        button {
+            font-size: 4vw; /* 字体大小根据视口宽度变化 */
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        #yes {
+            background-color: #d4818e; /* 粉色 */
+            color: white;
+        }
+
+        #no {
+            background-color: #6784b1; /* 蓝色 */
+            color: white;
+            position: relative;
+        }
+
+        .yes-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #ffdae0; /* 粉色 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .yes-text {
+            font-size: 7vw; /* 字体大小根据视口宽度变化 */
+        }
+
+        .yes-image {
+            width: 50%; /* 图片宽度自适应容器 */
+            max-width: 300px; /* 最大宽度限制 */
+        }
+
+        .pound-btn {
+        position: fixed;
+         bottom: 20px;
+         right: 20px;
+          padding: 12px 16px;
+         background-color: #e6c5f2;
+        color: white;
+         border: none;
+         border-radius: 8px; /* 与普通按钮统一圆角 */
+         cursor: pointer;
+        font-size: 4vw; /* 使用相对单位适应屏幕 */
+         z-index: 1000;
+        text-decoration: none;
+         min-width: auto; /* 让按钮宽度适应内容 */
+        }
+       
+        .pound-btn:hover {
+            background-color: #d6b7e1;
+        }
+
+        /* 电脑端样式优化 */
+        @media (min-width: 768px) {
+            body {
+                display: block;
+            }
+
+            .container {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: auto;
+                max-width: none;
+            }
+
+            #mainImage {
+                width: 200px; /* 固定图片宽度 */
+            }
+
+            h1 {
+                font-size: 28px; /* 固定字体大小 */
+                margin: 20px 0;
+            }
+
+            button {
+                font-size: 18px; /* 固定字体大小 */
+            }
+
+            .yes-text {
+                font-size: 36px; /* 固定字体大小 */
+            }
+
+            .yes-image {
+                width: 300px; /* 固定图片宽度 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img id="mainImage" src="https://sheepnice.oss-cn-beijing.aliyuncs.com/2026/01/1.gif" alt="原谅">
+        <h1 id="question">杨子砚,对不起，可以跟我和好吗？</h1>
+        <div class="buttons">
+            <button id="yes">和好</button>
+            <button id="no">不要</button>
+        </div>
+    </div>
+    <button class="pound-btn" id="poundButton" onclick="window.location.href='zsk.html'">敲打占水康</button>
+    <script>
+        let yesButton = document.getElementById("yes");
+        let noButton = document.getElementById("no");
+        let questionText = document.getElementById("question");
+        let mainImage = document.getElementById("mainImage");
+        let clickCount = 0; // 记录点击 No 的次数
+
+        // No 按钮的文字变化
+        const noTexts = [
+            "对不起，我知道错了",
+            "我不该拿你的红buff˃ ˄ ˂̥̥ ",
+            "我不该在你打到残血的时候给你拿了○|￣|_",
+            "我以后都不敢了，以后都不碰了꒦ິ^꒦ິ",
+            "原谅我嘛，对不起，我再也不私自给你买什么东西了•́‸ก",
+            "我以后都不敢了，以后都不碰了,对不起！T^T"
+        ];
+
+        // No 按钮点击事件
+        noButton.addEventListener("click", function() {
+            clickCount++;
+
+            // 让 Yes 变大，每次放大 2 倍
+            let yesSize = 1 + (clickCount * 1.2);
+            yesButton.style.transform = `scale(${yesSize})`;
+
+            // 挤压 No 按钮，每次右移 100px
+            let noOffset = clickCount * 50;
+            noButton.style.transform = `translateX(${noOffset}px)`;
+
+            // **新增：让图片和文字往上移动**
+            let moveUp = clickCount * 25; // 每次上移 20px
+            mainImage.style.transform = `translateY(-${moveUp}px)`;
+            questionText.style.transform = `translateY(-${moveUp}px)`;
+
+            // No 文案变化（前 6 次变化）
+            if (clickCount <= 6) {
+                noButton.innerText = noTexts[clickCount - 1];
+            }
+
+            // 图片变化（前 5 次变化）
+            if (clickCount === 1) {
+                document.body.style.backgroundColor = "#bde2fe";
+                mainImage.src = "https://sheepnice.oss-cn-beijing.aliyuncs.com/2026/01/2.gif"; 
+            }
+            // 当按钮点击第 2 次时，图片变化，并且页面颜色要更改为#ebbbc4
+            if (clickCount === 2) {
+                document.body.style.backgroundColor = "#ebbbc4";
+                
+                mainImage.src = "https://sheepnice.oss-cn-beijing.aliyuncs.com/2026/01/3.jpg"; 
+            }
+        
+            if (clickCount === 3) mainImage.src = "https://sheepnice.oss-cn-beijing.aliyuncs.com/2026/01/4.gif";
+            if (clickCount === 4){
+              document.body.style.backgroundColor = "#a2dede";
+              mainImage.src = "https://sheepnice.oss-cn-beijing.aliyuncs.com/2026/01/5.gif";
+            }
+            if (clickCount === 5){
+              document.body.style.backgroundColor = "#ebbbc4";
+              mainImage.src = "https://sheepnice.oss-cn-beijing.aliyuncs.com/2026/01/6.gif";  // 之后一直是哭
+            } 
+            if (clickCount >= 6){
+              document.body.style.backgroundColor = "#f6e2fd";
+              mainImage.src = "https://sheepnice.oss-cn-beijing.aliyuncs.com/2026/01/7.gif";  // 之后一直是哭
+            } 
+        });
+
+        // Yes 按钮点击后，进入表白成功页面
+        yesButton.addEventListener("click", function() {
+            document.body.innerHTML = `
+                <div class="yes-screen">
+                    <h1 class="yes-text">!!!喜欢你!! ( >᎑<)♡︎ᐝ</h1>
+                    <img src="https://sheepnice.oss-cn-beijing.aliyuncs.com/2026/01/8.gif" alt="拥抱" class="yes-image">
+                    <button class="pound-btn" id="poundButton" onclick="window.location.href='zsk.html'">敲打占水康</button>
+                </div>
+            `;
+
+            document.body.style.overflow = "hidden";
+        });
+    </script>
+</body>
+</html>
